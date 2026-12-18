@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01/can/","tags":["英语语法","动词"],"dg-note-properties":{"类型":"语法点","语法大类":"词法","pep":"四上","ket":"A1","难度":"★★☆","状态":"已完善","tags":["英语语法","动词"]}}
+{"dg-publish":true,"dg-permalink":"/word/modal-can/","permalink":"/word/modal-can/","tags":["英语语法","动词"],"dg-note-properties":{"类型":"语法点","语法大类":"词法","pep":"四上","ket":"A1","难度":"★★☆","状态":"已完善","tags":["英语语法","动词"]}}
 ---
 
 

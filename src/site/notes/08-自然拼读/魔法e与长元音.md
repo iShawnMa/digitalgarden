@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/08/e/","tags":["英语语法","自然拼读","长元音"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"四上","ket":"A1","难度":"★★☆","状态":"已完善","tags":["英语语法","自然拼读","长元音"]}}
+{"dg-publish":true,"dg-permalink":"/phonics/magic-e-long-vowels/","permalink":"/phonics/magic-e-long-vowels/","tags":["英语语法","自然拼读","长元音"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"四上","ket":"A1","难度":"★★☆","状态":"已完善","tags":["英语语法","自然拼读","长元音"]}}
 ---
 
 

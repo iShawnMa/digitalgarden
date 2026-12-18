@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/08/oi-oy-ou-ow/","tags":["英语语法","自然拼读","双元音"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"五上","ket":"A2","难度":"★★☆","状态":"已完善","tags":["英语语法","自然拼读","双元音"]}}
+{"dg-publish":true,"dg-permalink":"/phonics/diphthongs-oi-oy-ou-ow/","permalink":"/phonics/diphthongs-oi-oy-ou-ow/","tags":["英语语法","自然拼读","双元音"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"五上","ket":"A2","难度":"★★☆","状态":"已完善","tags":["英语语法","自然拼读","双元音"]}}
 ---
 
 

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/08/ee-ea-ai-ay/","tags":["英语语法","自然拼读","元音组合"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"四下","ket":"A1","难度":"★★☆","状态":"已完善","tags":["英语语法","自然拼读","元音组合"]}}
+{"dg-publish":true,"dg-permalink":"/phonics/vowel-teams-ee-ea-ai-ay/","permalink":"/phonics/vowel-teams-ee-ea-ai-ay/","tags":["英语语法","自然拼读","元音组合"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"四下","ket":"A1","难度":"★★☆","状态":"已完善","tags":["英语语法","自然拼读","元音组合"]}}
 ---
 
 

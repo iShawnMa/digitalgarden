@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/08/kn-wr-mb-gh/","tags":["英语语法","自然拼读","不发音字母"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"五下","ket":"A2","难度":"★★☆","状态":"已完善","tags":["英语语法","自然拼读","不发音字母"]}}
+{"dg-publish":true,"dg-permalink":"/phonics/silent-letters/","permalink":"/phonics/silent-letters/","tags":["英语语法","自然拼读","不发音字母"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"五下","ket":"A2","难度":"★★☆","状态":"已完善","tags":["英语语法","自然拼读","不发音字母"]}}
 ---
 
 

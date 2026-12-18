@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/08/sight-words/","tags":["英语语法","自然拼读","高频词"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"三上","ket":"A1","难度":"★☆☆","状态":"已完善","tags":["英语语法","自然拼读","高频词"]}}
+{"dg-publish":true,"dg-permalink":"/phonics/sight-words/","permalink":"/phonics/sight-words/","tags":["英语语法","自然拼读","高频词"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"三上","ket":"A1","难度":"★☆☆","状态":"已完善","tags":["英语语法","自然拼读","高频词"]}}
 ---
 
 

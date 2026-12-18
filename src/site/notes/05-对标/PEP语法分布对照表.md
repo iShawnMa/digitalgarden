@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/05/pep/","tags":["英语语法","PEP"],"dg-note-properties":{"类型":"索引","tags":["英语语法","PEP"]}}
+{"dg-publish":true,"dg-permalink":"/map/pep-grammar-map/","permalink":"/map/pep-grammar-map/","tags":["英语语法","PEP"],"dg-note-properties":{"类型":"索引","tags":["英语语法","PEP"]}}
 ---
 
 

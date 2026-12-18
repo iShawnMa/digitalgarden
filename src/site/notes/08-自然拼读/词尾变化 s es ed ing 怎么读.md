@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/08/s-es-ed-ing/","tags":["英语语法","自然拼读","词尾变化"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"五下","ket":"A2","难度":"★★★","状态":"已完善","tags":["英语语法","自然拼读","词尾变化"]}}
+{"dg-publish":true,"dg-permalink":"/phonics/suffix-sounds/","permalink":"/phonics/suffix-sounds/","tags":["英语语法","自然拼读","词尾变化"],"dg-note-properties":{"类型":"语法点","语法大类":"自然拼读","pep":"五下","ket":"A2","难度":"★★★","状态":"已完善","tags":["英语语法","自然拼读","词尾变化"]}}
 ---
 
 
