@@ -11,6 +11,31 @@ const nodePath = require("path");
 const FAVICON_SOURCE = "./src/site/favicon.svg";
 const FAVICON_NORMALIZED = "./.cache/favicon.normalized.svg";
 normalizeFavicon(FAVICON_SOURCE, FAVICON_NORMALIZED);
+
+// ---------------------------------------------------------------------------
+// 部署在子目录（例如 https://example.com/english-grammar/）时的唯一开关。
+// 只需要在 .env 里写一次 BASE_PATH，其余全部由下面这段派生：
+//   1. pathPrefix   → Eleventy 给 HTML 里所有 href/src 自动加前缀
+//   2. basePathFetch → 给页面内脚本里的 fetch('/xxx') 加前缀
+//   3. basePathJson  → 给 graph.json / searchIndex.json 里的 url 加前缀
+// 不写 BASE_PATH（或写 "/"）时，全部逻辑空转，站点仍发布在根路径。
+// ---------------------------------------------------------------------------
+try {
+  require("dotenv").config();
+} catch {
+  // dotenv 没装就只用真实环境变量，不影响根路径部署
+}
+const BASE_PATH = (() => {
+  let raw = (process.env.BASE_PATH || "").trim().replace(/\/+$/, "");
+  if (!raw || raw === "/") return "";
+  if (!raw.startsWith("/")) raw = "/" + raw;
+  return raw;
+})();
+const withBasePath = (p) =>
+  typeof p === "string" && p.startsWith("/") && !p.startsWith("//")
+    ? BASE_PATH + p
+    : p;
+
 const tocPlugin = require("eleventy-plugin-nesting-toc");
 const { parse } = require("node-html-parser");
 const htmlMinifier = require("html-minifier-terser");
@@ -799,6 +824,60 @@ module.exports = function(eleventyConfig) {
     }
   });
 
+  // 子目录部署（BASE_PATH）时，页面内脚本里的站内地址也要带前缀：
+  // fetch('/graph.json')、location.href="/"、location.assign('/x') 都覆盖。
+  // 只认以单个 / 开头的站内路径，外链和 //cdn 不动。
+  const JS_BASE_PATH_RE =
+    /((?:\bfetch\s*\(|location\.assign\s*\(|location\.href\s*=\s*)(["'`]))\/(?!\/)/g;
+  eleventyConfig.addTransform("basePathFetch", function(content, outputPath) {
+    if (!BASE_PATH || typeof outputPath !== "string" || !outputPath.endsWith(".html")) {
+      return content;
+    }
+    return content.replace(
+      JS_BASE_PATH_RE,
+      (m, lead, quote) => `${lead}${BASE_PATH}/`,
+    );
+  });
+
+  // 子目录部署时，graph.json / searchIndex.json 里的站内 url 也要带前缀，
+  // 否则图谱节点和搜索结果会跳到根路径下 404。
+  eleventyConfig.addTransform("basePathJson", function(content, outputPath) {
+    if (!BASE_PATH || typeof outputPath !== "string" || !outputPath.endsWith(".json")) {
+      return content;
+    }
+    let data;
+    try {
+      data = JSON.parse(content);
+    } catch {
+      return content;
+    }
+    const prefix = withBasePath;
+    try {
+      if (Array.isArray(data)) {
+        // searchIndex.json：每项一个 { title, url, content, tags }
+        data.forEach((item) => {
+          if (item && typeof item.url === "string") item.url = prefix(item.url);
+        });
+      } else if (data && data.nodes) {
+        // graph.json：nodes 以 url 为键，节点内还有四个 url 列表
+        const nodes = {};
+        for (const [key, node] of Object.entries(data.nodes)) {
+          node.url = prefix(node.url);
+          for (const field of ["outBound", "neighbors", "backLinks"]) {
+            if (Array.isArray(node[field])) node[field] = node[field].map(prefix);
+          }
+          nodes[prefix(key)] = node;
+        }
+        data.nodes = nodes;
+        if (typeof data.homeAlias === "string") data.homeAlias = prefix(data.homeAlias);
+        if (typeof data.home === "string") data.home = prefix(data.home);
+      }
+    } catch {
+      return content;
+    }
+    return JSON.stringify(data);
+  });
+
   eleventyConfig.addTransform("htmlMinifier", async function(content) {
     if (
       (process.env.NODE_ENV === "production" || process.env.ELEVENTY_ENV === "prod") &&
@@ -938,5 +1017,7 @@ module.exports = function(eleventyConfig) {
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: false,
     passthroughFileCopy: true,
+    // 空字符串等价于 "/"，即发布在域名根路径
+    pathPrefix: BASE_PATH || "/",
   };
 };

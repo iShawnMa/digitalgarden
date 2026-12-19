@@ -6,6 +6,15 @@ module.exports = async (data) => {
   if (baseUrl && !baseUrl.startsWith("http")) {
     baseUrl = "https://" + baseUrl;
   }
+  // 子目录部署（.eleventy.js 里的 BASE_PATH）。sitemap/feed 里已经用
+  // `page.url | url` 拼接，url 过滤器会自动加前缀，所以 siteBaseUrl 只放域名；
+  // 需要「域名 + 子目录」的完整前缀时用 siteBaseUrl + siteBasePath。
+  let basePathRaw = (process.env.BASE_PATH || "").trim().replace(/\/+$/, "");
+  const basePath = basePathRaw
+    ? basePathRaw.startsWith("/")
+      ? basePathRaw
+      : "/" + basePathRaw
+    : "";
   // posix: true keeps forward slashes on Windows, where these paths are
   // split on "/" and used as URLs (see #416).
   let themeStyle =
@@ -120,6 +129,7 @@ module.exports = async (data) => {
     logoHeight,
     mainLanguage: process.env.SITE_MAIN_LANGUAGE || "en",
     siteBaseUrl: baseUrl,
+    siteBasePath: basePath,
     styleSettingsCss,
     uiStrings,
     buildDate: new Date(),
