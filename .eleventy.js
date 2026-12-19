@@ -860,7 +860,29 @@ module.exports = function(eleventyConfig) {
     }
   });
   eleventyConfig.addWatchTarget(FAVICON_SOURCE);
-  eleventyConfig.addPlugin(faviconsPlugin, { outputDir: "dist" });
+  // Favicon shortcode: every note page calls {% favicons %} from pageheader.njk.
+  // The upstream plugin (v1.1.3) has no in-flight guard: its cache is only filled
+  // after all writes finish, so concurrent template renders all miss the cache and
+  // copy the same SVG into dist/ at once. On Windows the loser of that race gets
+  // EBUSY ("resource busy or locked") and the whole build aborts.
+  // We register the same shortcode here (after the plugin's own config would be
+  // applied) with a Promise-level memo, so one build generates the icons once.
+  const genFavicons = require("eleventy-plugin-gen-favicons/favicon-gen");
+  const faviconHtml = require("eleventy-plugin-gen-favicons/html-gen");
+  const faviconJobs = new Map();
+  eleventyConfig.on("eleventy.before", () => faviconJobs.clear());
+  eleventyConfig.addAsyncShortcode("favicons", (sourceFile, opts) => {
+    const key = `${sourceFile}|${JSON.stringify(opts || {})}`;
+    if (!faviconJobs.has(key)) {
+      const job = genFavicons(sourceFile, "dist", opts || {}).then((files) =>
+        faviconHtml(files),
+      );
+      // Drop failed jobs so a later page retries instead of reusing a rejection.
+      job.catch(() => faviconJobs.delete(key));
+      faviconJobs.set(key, job);
+    }
+    return faviconJobs.get(key);
+  });
   eleventyConfig.addPlugin(tocPlugin, {
     ul: true,
     tags: ["h1", "h2", "h3", "h4", "h5", "h6"],
